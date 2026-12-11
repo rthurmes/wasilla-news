@@ -116,7 +116,11 @@ def from_feeds() -> list[Item]:
     items: list[Item] = []
     for name, url, cat, must_match in FEEDS:
         try:
-            parsed = feedparser.parse(get(url).content)
+            resp = get(url)
+            parsed = feedparser.parse(resp.content)
+            if not parsed.entries:
+                log(f"     {name}: no entries (HTTP {resp.status_code}, "
+                    f"{resp.headers.get('content-type')}, {len(resp.content)} bytes)")
             n = 0
             for e in parsed.entries:
                 title = clean(e.get("title", ""), 200)
@@ -190,6 +194,17 @@ def from_troopers(days: int = 7) -> list[Item]:
         log(f"ok   State Troopers: {len(items)}")
     except Exception as ex:
         log(f"FAIL State Troopers: {ex}")
+    if not items:
+        # The dispatch site doesn't always answer automated requests, so fall
+        # back to a link to today's report.
+        items.append(Item(
+            title="Today's Alaska State Troopers daily dispatch",
+            url=base + "/",
+            source="State Troopers",
+            cat="safety",
+            when=NOW,
+            summary="Open the daily report and look under B Detachment for Mat-Su incidents.",
+        ))
     return items
 
 
