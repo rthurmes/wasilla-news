@@ -74,7 +74,7 @@ CATS = {
 FEEDS = [
     ("Mat-Su Sentinel", "https://www.matsusentinel.com/rss/", "news", False),
     ("KTNA", "https://ktna.org/rss/", "news", False),
-    ("Anchorage Daily News", "https://www.adn.com/arc/outboundfeeds/rss/category/alaska-news/mat-su/?outputType=xml", "news", False),
+    ("Anchorage Daily News", "https://www.adn.com/arc/outboundfeeds/rss/?outputType=xml", "news", True),
     ("KTUU", "https://www.alaskasnewssource.com/arc/outboundfeeds/rss/?outputType=xml", "news", True),
     ("City of Wasilla", "https://www.cityofwasilla.gov/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml", "gov", False),
     ("City of Wasilla alert", "https://www.cityofwasilla.gov/RSSFeed.aspx?ModID=63&CID=All-0", "roads", False),

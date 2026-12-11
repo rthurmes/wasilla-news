@@ -10,7 +10,7 @@ beanseverywhere.com.
 |---|---|
 | Mat-Su Sentinel (now includes the Frontiersman) | RSS |
 | KTNA | RSS |
-| Anchorage Daily News, Mat-Su section | RSS |
+| Anchorage Daily News | RSS, kept only if it mentions a Mat-Su place |
 | KTUU / Alaska's News Source | RSS, kept only if it mentions a Mat-Su place |
 | City of Wasilla news, alerts, and calendar | RSS |
 | Alaska State Troopers daily dispatch | Reads the last 7 daily pages, keeps Mat-Su locations |
