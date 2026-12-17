@@ -2,7 +2,7 @@
 
 A personal page that collects Wasilla and Mat-Su Valley news without Facebook.
 It rebuilds every hour on GitHub Actions and is published with GitHub Pages at
-beanseverywhere.com.
+https://rthurmes.github.io/wasilla-news/.
 
 ## Sources
 
@@ -35,4 +35,5 @@ Place names used for filtering are in `MATSU_TERMS` and `TROOPER_PLACES`.
    add a secret named `ALASKA511_KEY`.
 
 
-The build also writes a `CNAME` file and tells search engines not to index the page.
+The build tells search engines not to index the page. If you later buy a domain,
+add it as an Actions variable named `SITE_DOMAIN` and set it under Settings → Pages.

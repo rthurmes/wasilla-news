@@ -29,7 +29,7 @@ from bs4 import BeautifulSoup
 AK = ZoneInfo("America/Anchorage")
 NOW = datetime.now(timezone.utc)
 KEEP_DAYS = 14
-DOMAIN = os.environ.get("SITE_DOMAIN", "beanseverywhere.com")
+DOMAIN = os.environ.get("SITE_DOMAIN", "").strip()
 OUT = Path(__file__).parent / "site"
 UA = "Mozilla/5.0 (personal Mat-Su news reader)"
 
@@ -467,7 +467,8 @@ def main() -> int:
 
     OUT.mkdir(exist_ok=True)
     (OUT / "index.html").write_text(render(kept, wx_banner + rd_banner, status, events), encoding="utf-8")
-    (OUT / "CNAME").write_text(DOMAIN + "\n")
+    if DOMAIN:
+        (OUT / "CNAME").write_text(DOMAIN + "\n")
     (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
     log(f"wrote {OUT/'index.html'} with {len(kept)} items")
     return 0

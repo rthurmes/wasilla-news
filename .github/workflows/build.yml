@@ -29,7 +29,7 @@ jobs:
       - run: python build.py
         env:
           ALASKA511_KEY: ${{ secrets.ALASKA511_KEY }}
-          SITE_DOMAIN: ${{ vars.SITE_DOMAIN || 'beanseverywhere.com' }}
+          SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
