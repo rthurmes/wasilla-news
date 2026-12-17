@@ -34,27 +34,5 @@ Place names used for filtering are in `MATSU_TERMS` and `TROOPER_PLACES`.
 3. In the GitHub repo, go to Settings → Secrets and variables → Actions and
    add a secret named `ALASKA511_KEY`.
 
-## Hooking up beanseverywhere.com
-
-1. Buy the domain at any registrar (Cloudflare, Porkbun, or Namecheap all work).
-2. In the registrar's DNS settings, add these records:
-
-   | Type | Name | Value |
-   |---|---|---|
-   | A | @ | 185.199.108.153 |
-   | A | @ | 185.199.109.153 |
-   | A | @ | 185.199.110.153 |
-   | A | @ | 185.199.111.153 |
-   | AAAA | @ | 2606:50c0:8000::153 |
-   | AAAA | @ | 2606:50c0:8001::153 |
-   | AAAA | @ | 2606:50c0:8002::153 |
-   | AAAA | @ | 2606:50c0:8003::153 |
-   | CNAME | www | rthurmes.github.io |
-
-   Delete any "parking" A or CNAME records the registrar added for `@` or `www`.
-   On Cloudflare, set these records to "DNS only" (grey cloud).
-3. In the GitHub repo: Settings → Pages → Source: **GitHub Actions**. Under
-   Custom domain enter `beanseverywhere.com`, save, and tick **Enforce HTTPS**
-   once it's offered (can take up to an hour after DNS changes).
 
 The build also writes a `CNAME` file and tells search engines not to index the page.
